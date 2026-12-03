@@ -120,6 +120,19 @@
             flex: 0 0 368px;
         }
 
+        .team-dark-grid.team-aligned {
+            display: grid;
+            grid-template-columns: repeat(3, 368px);
+        }
+
+        @media (max-width: 1300px) {
+            .team-dark-grid.team-aligned { grid-template-columns: repeat(2, 368px); }
+        }
+
+        @media (max-width: 860px) {
+            .team-dark-grid.team-aligned { grid-template-columns: minmax(0, 368px); }
+        }
+
         .team-dark-card {
             background: rgba(255,255,255,0.05);
             border: 1px solid rgba(255,255,255,0.1);
@@ -144,7 +157,8 @@
 
         .team-dark-photo img {
             width: 192px;
-            height: auto;
+            height: 192px;
+            object-fit: cover;
             display: block;
             filter: grayscale(100%);
             opacity: 0.85;
@@ -225,6 +239,8 @@
         }
 
         @media (max-width: 600px) {
+            .team-dark-grid-2 .team-dark-card,
+            .team-dark-grid-3 .team-dark-card { flex-basis: 100%; max-width: 368px; }
             .team-dark-grid-2,
             .team-dark-grid-3 {
                 grid-template-columns: 1fr;
@@ -497,7 +513,7 @@
 
             <!-- Row 1: The Team -->
             <div class="team-dark-row-label" style="margin-top: 88px;">The Team</div>
-            <div class="team-dark-grid team-dark-grid-2">
+            <div class="team-dark-grid team-dark-grid-3 team-aligned">
 
                 <div class="team-dark-card" id="philip">
                     <div class="team-dark-photo">
@@ -510,7 +526,6 @@
                         <ul class="team-dark-bio">
                             <li>Department head with +8 years of experience in Supply Chain &amp; Operations leading international teams at companies such as Novo Nordisk, Ambu, and WSA, specializing in supply chain planning, process development, analytics and team leadership.</li>
                         </ul>
-                        <a class="team-dark-link" href="https://www.linkedin.com/in/philip-luther-valentin-32205b114/" target="_blank" rel="noopener me">LinkedIn profile &rarr;</a>
                     </div>
                 </div>
 
@@ -523,7 +538,35 @@
                         <div class="team-dark-name">Jakob Kaiser</div>
                         <div class="team-dark-role">Co-founder</div>
                         <ul class="team-dark-bio">
-                            <li>Co-founder of Crickster with +7 years in programme management, software development, and sales.</li>
+                            <li>Engineer in data science with a Master's in business innovation and +8 years in project and programme management at companies such as Energinet, WSAudiology and AltaPay. Co-founder of Crickster, specializing in process optimization, product launches and lasting customer relations.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="team-dark-card">
+                    <div class="team-dark-photo">
+                        <img src="assets/team/aleena.png" alt="Aleena">
+                    </div>
+                    <hr class="team-dark-divider">
+                    <div class="team-dark-info">
+                        <div class="team-dark-name">Aleena</div>
+                        <div class="team-dark-role">Junior Engineer Consultant</div>
+                        <ul class="team-dark-bio">
+                            <li>Applied AI &amp; Analytics Engineer with experience in supply chain analytics at Novo Nordisk and research in industrial reinforcement learning, specializing in analytics, automation, machine learning and data visualization.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="team-dark-card">
+                    <div class="team-dark-photo">
+                        <img src="assets/team/magnus.jpg" alt="Magnus">
+                    </div>
+                    <hr class="team-dark-divider">
+                    <div class="team-dark-info">
+                        <div class="team-dark-name">Magnus</div>
+                        <div class="team-dark-role">Junior Engineer Consultant</div>
+                        <ul class="team-dark-bio">
+                            <li>Process and Innovation engineering student at DTU with experience building internal apps and Power BI dashboards at Novo Nordisk, specializing in user-centered design, innovation, process development and workshop facilitation.</li>
                         </ul>
                     </div>
                 </div>
@@ -543,7 +586,7 @@
                         <div class="team-dark-name">Christian Steen Jensen</div>
                         <div class="team-dark-role">Advisory Board</div>
                         <ul class="team-dark-bio">
-                            <li>Founder of Great Works Copenhagen and ShowMe with COO, CMO, &amp; CCO roles in companies such as Kraftvaerk, Noa Ignite, and TeamViewer.</li>
+                            <li>Commercial Director at Signifly with +20 years in marketing, digital transformation and commerce. Founder of Great Works Copenhagen and co-founder of ShowMe, with executive roles at TeamViewer and Kraftvaerk, specializing in technology-driven commercial growth.</li>
                         </ul>
                     </div>
                 </div>
@@ -557,7 +600,7 @@
                         <div class="team-dark-name">Erik Harby</div>
                         <div class="team-dark-role">Advisory Board</div>
                         <ul class="team-dark-bio">
-                            <li>Nearly 30 years of experience in operations with COO roles in companies such as Globus Wine &amp; Dana Lim.</li>
+                            <li>+25 years in supply chain, mostly in senior roles with full P&amp;L responsibility across pharma, FMCG and chemicals, at companies such as JemoPharm, Dana Lim, Globus Wine and Ferrosan, specializing in IBP/SIOP, digital planning and resilient supply chains.</li>
                         </ul>
                     </div>
                 </div>

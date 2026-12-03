@@ -18,10 +18,12 @@ Key facts:
 ## Guides
 - [Kinaxis vs o9 vs Anaplan vs Quiver vs OmniaOps](https://omniaops.com/blog/demand-forecasting-comparison.html)
 - [S&OP training videos](https://omniaops.com/training.html)
-- [Why S&OP matters for manufacturers](https://omniaops.com/blog/why-sop-matters.html)
-- [Statistical forecasting for S&OP](https://omniaops.com/blog/statistical-forecasting-for-sop.html)
-- [Which sales affiliates belong in S&OP](https://omniaops.com/blog/sop-sales-affiliates.html)
-- [Tenders, launches and new customers in the S&OP forecast](https://omniaops.com/blog/sop-tenders-launches-forecast-overrides.html)
+- [What Is S&OP? Why Sales & Operations Planning Matters](https://omniaops.com/blog/why-sop-matters.html)
+- [Statistical Forecasting for S&OP: Clean Data & Pick Methods](https://omniaops.com/blog/statistical-forecasting-for-sop.html)
+- [Which Sales Affiliates Should Be in Your S&OP Process?](https://omniaops.com/blog/sop-sales-affiliates.html)
+- [Tenders, Product Launches & New Customers in Your S&OP Forecast](https://omniaops.com/blog/sop-tenders-launches-forecast-overrides.html)
+- [How to Get Global Team Input into Your S&OP Forecast](https://omniaops.com/blog/sop-global-team-input.html)
+- [How to Run an S&OP Review, Sign-Off & Publish the Forecast](https://omniaops.com/blog/sop-review-sign-off-publish.html)
 
 ## Free tools
 - [S&OP maturity self-assessment](https://omniaops.com/tools/sop-maturity.html)
