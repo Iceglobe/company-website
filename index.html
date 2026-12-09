@@ -392,100 +392,42 @@
                 text-wrap: balance;
             }
 
-            /* Three pillars, arrows 1 -> 2 -> 3, value cards inside each */
-            .hv2-flow { max-width: 1400px; margin: 50px auto 0; }
-            .hv2-arrows { display: block; width: 100%; aspect-ratio: 1000 / 80; overflow: visible; }
-            .hv2-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 20px; align-items: stretch; }
-            .hv2-down { display: none; }
-            .hv2-pillar {
-                display: flex;
-                flex-direction: column;
-            }
-            .hv2-pillar-head {
+            /* Looping product demo in a macOS-style window (steps, captions and transitions are rendered into the video) */
+            .hv2-demo {
                 position: relative;
-                align-self: center;
-                white-space: nowrap;
-                padding: 22px 48px;
-                font-size: clamp(1.45rem, 1.9vw, 2rem);
-                font-weight: 800;
-                letter-spacing: -0.025em;
-                line-height: 1.15;
-                color: #fff;
-            }
-            /* Hand-drawn pen loop around each title, same ink as the arrows */
-            .hv2-loop {
-                position: absolute;
-                inset: 0;
-                width: 100%;
-                height: 100%;
-                overflow: visible;
-                pointer-events: none;
-            }
-            .hv2-loop path { stroke: rgba(255,255,255,0.5) !important; stroke-width: 1.8 !important; }
-            .hv2-ink .loopline { opacity: 0; animation: hv2-fade 0.6s ease-out forwards; }
-            .hv2-cards {
-                list-style: none;
-                margin: 0;
-                padding: 36px 0 0;
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-            }
-            .hv2-card {
-                display: flex;
-                align-items: center;
-                gap: 14px;
-                padding: 11px 16px 11px 12px;
-                border-radius: 16px;
-                background: rgba(255,255,255,0.05);
+                max-width: 1180px;
+                margin: 56px auto 0;
+                border-radius: 14px;
+                overflow: hidden;
+                background: #1c1e23;
                 border: 1px solid rgba(255,255,255,0.14);
-                text-align: left;
-                font-size: 0.9rem;
-                line-height: 1.4;
-                color: rgba(255,255,255,0.82);
-                text-wrap: pretty;
-                transition: background .25s ease, border-color .25s ease;
+                box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 12px 30px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
             }
-            .hv2-card:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.26); }
-            .hv2-viz {
-                flex: none;
-                width: 64px; height: 44px;
-                border-radius: 10px;
-                background: rgba(255,255,255,0.04);
-                border: 1px solid rgba(255,255,255,0.10);
+            .hv2-demo-bar {
+                position: relative;
+                display: flex; align-items: center; gap: 8px;
+                height: 38px; padding: 0 16px;
+                background: linear-gradient(180deg, #34363c 0%, #2a2c32 100%);
+                border-bottom: 1px solid rgba(0,0,0,0.5);
             }
-            .hv2-viz .s  { fill: none; stroke: rgba(255,255,255,0.85); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-            .hv2-viz .d  { fill: none; stroke: rgba(255,255,255,0.32); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-            .hv2-viz .dash { stroke-dasharray: 2.5 2.5; }
-            .hv2-viz .f  { fill: rgba(255,255,255,0.10); stroke: none; }
-            .hv2-viz .fb { fill: rgba(255,255,255,0.85); stroke: none; }
-            .hv2-viz .fd { fill: rgba(255,255,255,0.30); stroke: none; }
-
-            .hv2-ink path {
-                fill: none;
-                stroke: rgba(255,255,255,0.6);
-                stroke-width: 2;
-                stroke-linecap: round;
-                stroke-linejoin: round;
-            }
-            .hv2-ink .line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hv2-draw 0.9s ease-out forwards; }
-            .hv2-ink .head { opacity: 0; animation: hv2-fade 0.2s ease-out forwards; }
-            .hv2-ink .l1 { animation-delay: 0.2s; }
-            .hv2-ink .l2 { animation-delay: 0.45s; }
-            .hv2-ink .l3 { animation-delay: 0.7s; }
-            .hv2-ink .a1 { animation-delay: 1.2s; }
-            .hv2-ink .a2 { animation-delay: 1.9s; }
-            .hv2-ink .head.a1 { animation-delay: 2.05s; }
-            .hv2-ink .head.a2 { animation-delay: 2.75s; }
-            @keyframes hv2-draw { to { stroke-dashoffset: 0; } }
-            @keyframes hv2-fade { to { opacity: 1; } }
-            @media (prefers-reduced-motion: reduce) {
-                .hv2-ink .line { animation: none; stroke-dashoffset: 0; }
-                .hv2-ink .head, .hv2-ink .loopline { animation: none; opacity: 1; }
+            .hv2-demo-bar i { display: block; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.25); }
+            .hv2-demo-bar i.r { background: #ff5f57; }
+            .hv2-demo-bar i.y { background: #febc2e; }
+            .hv2-demo-bar i.g { background: #28c840; }
+            .hv2-demo-bar span { position: absolute; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55); letter-spacing: 0.01em; pointer-events: none; }
+            .hv2-demo-screen { aspect-ratio: 1600 / 816; background: #070b12; }
+            .hv2-demo video { display: block; width: 100%; height: 100%; object-fit: cover; }
+            @media (max-width: 1000px) {
+                .hv2-demo { margin-top: 36px; border-radius: 10px; }
+                .hv2-demo-bar { height: 28px; padding: 0 11px; gap: 6px; }
+                .hv2-demo-bar i { width: 9px; height: 9px; }
+                .hv2-demo-bar span { font-size: 11px; }
             }
 
             .hv2-cta-wrap {
-                margin-top: 100px;
+                margin: 36px auto 0;
+                width: 100%;
+                max-width: 1180px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -518,158 +460,35 @@
             /* Narrow screens: stack the pillars with a drawn arrow down between them */
             @media (max-width: 1000px) {
                 .hv2 { padding: 120px 0 64px; }
-                .hv2-flow { margin-top: 44px; max-width: 520px; }
-                .hv2-arrows { display: none; }
-                .hv2-cols { grid-template-columns: 1fr; gap: 0; }
-                .hv2-down { display: block; width: 24px; height: 56px; margin: 14px auto; }
-                .hv2-br { display: none; }
                 .hv2-cta-wrap { flex-direction: column; gap: 22px; }
                 .hv2-cta-text { text-align: center; }
             }
         </style>
         <section class="hv2">
             <div class="container">
-                <h1>Take control of your supply chain and secure your<br class="hv2-br"> growth <span class="hv2-accent">with a <span style="white-space:nowrap">state-of-the-art</span> planning platform<br class="hv2-br"> designed for mid-market manufacturers</span></h1>
-                <p class="hv2-sub">Import your Excel data and work in the platform with your own numbers in less than two weeks. Full ERP integration follows in 4-6 weeks, with implementation led by supply chain professionals who have been where you are and know what good looks like.</p>
+                <h1>Supply Chain Planning <span class="hv2-accent">Made Simple</span></h1>
+                <p class="hv2-sub">OmniaOps brings demand, supply and inventory planning together in one platform for mid-market manufacturers. Built by planning and supply chain leaders who've done the job, and know what works in practice.</p>
 
-                <div class="hv2-flow">
-                    <svg class="hv2-ink hv2-arrows" viewBox="0 0 1000 80" aria-hidden="true">
-                        <path class="line a1" pathLength="1" d="M 228 78 C 275 18, 395 16, 442 76"/>
-                        <path class="head a1" d="M 439.6 62.2 L 442 76 L 429.2 70.3"/>
-                        <path class="line a2" pathLength="1" d="M 561 78 C 608 18, 728 16, 775 76"/>
-                        <path class="head a2" d="M 772.6 62.2 L 775 76 L 762.2 70.3"/>
-                    </svg>
-                    <div class="hv2-cols">
-                        <div class="hv2-pillar">
-                            <div class="hv2-pillar-head">Forecasting<svg class="hv2-ink hv2-loop" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path class="loopline l1" vector-effect="non-scaling-stroke" d="M 28 12 C 80 2, 172 4, 192 30 C 206 56, 150 78, 96 76 C 40 74, 2 60, 7 38 C 12 16, 62 6, 124 9"/></svg></div>
-                            <ul class="hv2-cards">
-                                <li class="hv2-card">
-                                    <!-- Actuals into an AI forecast with a confidence band -->
-                                    <svg class="hv2-viz" viewBox="0 0 64 44" aria-hidden="true">
-                                        <path class="f" d="M34 24 L42 15 L50 15 L59 8 L59 21 L50 26 L42 24 Z"/>
-                                        <path class="d dash" d="M34 6 V38"/>
-                                        <path class="s" d="M5 32 L12 27 L19 30 L27 21 L34 24"/>
-                                        <path class="s dash" d="M34 24 L42 19 L50 21 L59 14"/>
-                                    </svg>
-                                    <span>Understand what drives your demand with <span style="white-space:nowrap">AI-driven</span> statistical forecasting</span>
-                                </li>
-                                <li class="hv2-card">
-                                    <!-- Plan rows with a comment bubble -->
-                                    <svg class="hv2-viz" viewBox="0 0 64 44" aria-hidden="true">
-                                        <path class="d" d="M7 12 H30 M7 20 H26 M7 28 H30 M7 36 H22"/>
-                                        <path class="s" d="M33 9 H55 Q58 9 58 12 V24 Q58 27 55 27 H43 L38 32 V27 H36 Q33 27 33 24 V12 Q33 9 36 9 Z"/>
-                                        <path class="s" d="M38 15 H53 M38 21 H48"/>
-                                    </svg>
-                                    <span>One version of the truth, with comments and collaboration in one place</span>
-                                </li>
-                                <li class="hv2-card">
-                                    <!-- Scattered sheets merging into one -->
-                                    <svg class="hv2-viz" viewBox="0 0 64 44" aria-hidden="true">
-                                        <rect class="d" x="5" y="8" width="13" height="10" rx="1.5"/>
-                                        <rect class="d" x="9" y="17" width="13" height="10" rx="1.5"/>
-                                        <rect class="d" x="5" y="26" width="13" height="10" rx="1.5"/>
-                                        <path class="s" d="M26 22 H35 M32 19 L35 22 L32 25"/>
-                                        <rect class="s" x="40" y="10" width="19" height="24" rx="2"/>
-                                        <path class="s" d="M40 18 H59 M40 26 H59 M49 10 V34"/>
-                                    </svg>
-                                    <span>No more scattered spreadsheets</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <svg class="hv2-ink hv2-down" viewBox="0 0 24 56" aria-hidden="true">
-                            <path class="line a1" pathLength="1" d="M 12 4 C 8 20, 16 34, 12 50"/>
-                            <path class="head a1" d="M 5 41 L 12 50 L 19 41"/>
-                        </svg>
-                        <div class="hv2-pillar">
-                            <div class="hv2-pillar-head">Supply &amp; Inventory<svg class="hv2-ink hv2-loop" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path class="loopline l2" vector-effect="non-scaling-stroke" d="M 40 9 C 100 0, 180 6, 194 34 C 204 60, 140 78, 90 75 C 36 72, 3 56, 8 34 C 13 14, 70 4, 132 8"/></svg></div>
-                            <ul class="hv2-cards">
-                                <li class="hv2-card">
-                                    <!-- Timeline: today, then a flagged issue ahead -->
-                                    <svg class="hv2-viz" viewBox="0 0 64 44" aria-hidden="true">
-                                        <path class="s" d="M5 31 H17"/>
-                                        <path class="d dash" d="M17 31 H59"/>
-                                        <circle class="fb" cx="17" cy="31" r="2.6"/>
-                                        <path class="d" d="M29 29 V33 M51 29 V33"/>
-                                        <path class="s" d="M40 9 L48 23 H32 Z"/>
-                                        <path class="s" d="M40 14 V18"/>
-                                        <circle class="fb" cx="40" cy="20.6" r="0.9"/>
-                                        <path class="d dash" d="M40 25 V31"/>
-                                    </svg>
-                                    <span>Stay reliable to your customers by spotting delivery issues before they happen</span>
-                                </li>
-                                <li class="hv2-card">
-                                    <!-- Inventory settling inside its target band -->
-                                    <svg class="hv2-viz" viewBox="0 0 64 44" aria-hidden="true">
-                                        <rect class="f" x="5" y="18" width="54" height="12"/>
-                                        <path class="d dash" d="M5 18 H59 M5 30 H59"/>
-                                        <path class="s" d="M5 7 L12 10 L19 15 L26 21 L33 24 L40 22 L47 25 L54 23 L59 24"/>
-                                    </svg>
-                                    <span>Keep inventory in control with the right orders, in the right amounts, at the right time</span>
-                                </li>
-                                <li class="hv2-card">
-                                    <!-- Scattered sheets merging into one -->
-                                    <svg class="hv2-viz" viewBox="0 0 64 44" aria-hidden="true">
-                                        <rect class="d" x="5" y="8" width="13" height="10" rx="1.5"/>
-                                        <rect class="d" x="9" y="17" width="13" height="10" rx="1.5"/>
-                                        <rect class="d" x="5" y="26" width="13" height="10" rx="1.5"/>
-                                        <path class="s" d="M26 22 H35 M32 19 L35 22 L32 25"/>
-                                        <rect class="s" x="40" y="10" width="19" height="24" rx="2"/>
-                                        <path class="s" d="M40 18 H59 M40 26 H59 M49 10 V34"/>
-                                    </svg>
-                                    <span>No more scattered spreadsheets</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <svg class="hv2-ink hv2-down" viewBox="0 0 24 56" aria-hidden="true">
-                            <path class="line a2" pathLength="1" d="M 12 4 C 8 20, 16 34, 12 50"/>
-                            <path class="head a2" d="M 5 41 L 12 50 L 19 41"/>
-                        </svg>
-                        <div class="hv2-pillar">
-                            <div class="hv2-pillar-head">Capacity<svg class="hv2-ink hv2-loop" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path class="loopline l3" vector-effect="non-scaling-stroke" d="M 34 14 C 90 0, 176 8, 193 32 C 204 58, 146 77, 98 77 C 44 77, 4 62, 6 40 C 9 18, 58 5, 118 7"/></svg></div>
-                            <ul class="hv2-cards">
-                                <li class="hv2-card">
-                                    <!-- Load bars against a capacity line, one over -->
-                                    <svg class="hv2-viz" viewBox="0 0 64 44" aria-hidden="true">
-                                        <rect class="fd" x="7"  y="22" width="6" height="15" rx="1"/>
-                                        <rect class="fd" x="16" y="19" width="6" height="18" rx="1"/>
-                                        <rect class="fd" x="25" y="24" width="6" height="13" rx="1"/>
-                                        <rect class="fd" x="34" y="18" width="6" height="19" rx="1"/>
-                                        <rect class="fb" x="43" y="9"  width="6" height="28" rx="1"/>
-                                        <rect class="fd" x="52" y="21" width="6" height="16" rx="1"/>
-                                        <path class="s dash" d="M5 15 H60"/>
-                                    </svg>
-                                    <span>Get the most out of your production and address bottlenecks upfront</span>
-                                </li>
-                                <li class="hv2-card">
-                                    <!-- Capacity stepping up ahead of rising demand -->
-                                    <svg class="hv2-viz" viewBox="0 0 64 44" aria-hidden="true">
-                                        <path class="d dash" d="M5 37 L59 17"/>
-                                        <path class="s" d="M5 31 H21 V24 H39 V15 H59"/>
-                                        <circle class="fb" cx="21" cy="24" r="1.8"/>
-                                        <circle class="fb" cx="39" cy="15" r="1.8"/>
-                                    </svg>
-                                    <span>Stay ahead of your growth, making the right investments to scale production when you need to</span>
-                                </li>
-                                <li class="hv2-card">
-                                    <!-- Scattered sheets merging into one -->
-                                    <svg class="hv2-viz" viewBox="0 0 64 44" aria-hidden="true">
-                                        <rect class="d" x="5" y="8" width="13" height="10" rx="1.5"/>
-                                        <rect class="d" x="9" y="17" width="13" height="10" rx="1.5"/>
-                                        <rect class="d" x="5" y="26" width="13" height="10" rx="1.5"/>
-                                        <path class="s" d="M26 22 H35 M32 19 L35 22 L32 25"/>
-                                        <rect class="s" x="40" y="10" width="19" height="24" rx="2"/>
-                                        <path class="s" d="M40 18 H59 M40 26 H59 M49 10 V34"/>
-                                    </svg>
-                                    <span>&hellip;you guessed it, no more scattered spreadsheets</span>
-                                </li>
-                            </ul>
-                        </div>
+                <div class="hv2-demo" id="hv2Demo">
+                    <div class="hv2-demo-bar" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i><span>OmniaOps</span></div>
+                    <div class="hv2-demo-screen">
+                        <video id="hv2Video" muted loop playsinline autoplay preload="auto" aria-label="Demo of forecasting, supply and inventory, and capacity planning in the platform"><source src="assets/video/hero-demo.mp4" type="video/mp4"></video>
                     </div>
                 </div>
 
+                <script>
+                (function () {
+                    var d = document.getElementById('hv2Demo'), v = document.getElementById('hv2Video');
+                    if (!d || !v || !('IntersectionObserver' in window)) return;
+                    new IntersectionObserver(function (e) {
+                        e[0].isIntersecting ? v.play().catch(function () {}) : v.pause();
+                    }, { threshold: 0.15 }).observe(d);
+                })();
+                </script>
+
                 <div class="hv2-cta-wrap">
-                    <p class="hv2-cta-text"><strong>Get a free health check of your planning setup</strong>: an in-depth look at how your supply chain performs today, and clear recommendations for what to do next.</p>
-                    <a href="book-call.html" class="hv2-cta">Click here to schedule 30 min
+                    <p class="hv2-cta-text"><strong>Book a call with our founder</strong> to discuss where you are vs. where you want to be.</p>
+                    <a href="book-call.html" class="hv2-cta">Click here to schedule
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                     </a>
                 </div>
