@@ -7,7 +7,7 @@
     if (!form) return;
 
     var HOME_TZ = 'Europe/Copenhagen';
-    var SLOTS = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00'];
+    var SLOTS = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
     var CALL_MINUTES = 30;
     var DAYS_PER_PAGE = 10;
     var MAX_PAGES = 4;
@@ -24,8 +24,9 @@
     var fieldsEl = form.querySelector('#bk-fields');
     var doneEl = form.querySelector('#bk-done');
 
-    var visitorTz;
-    try { visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone || HOME_TZ; } catch (e) { visitorTz = HOME_TZ; }
+    var detectedTz = '';
+    try { detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var visitorTz = detectedTz || HOME_TZ;
 
     var state = { day: null, time: null, page: 1 };
 
@@ -45,9 +46,31 @@
         var asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
         return new Date(guess - (asUtc - guess));
     }
-    function fmt(date, opts) {
-        opts.timeZone = visitorTz;
+    function fmt(date, opts, tz) {
+        opts.timeZone = tz || visitorTz;
         return new Intl.DateTimeFormat('en-GB', opts).format(date);
+    }
+    function clock(date, tz) { return fmt(date, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }, tz); }
+    // Offset from UTC in minutes on that date (it changes with daylight saving)
+    function offsetMin(tz, date) {
+        var p = partsIn(tz, date);
+        return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - date.getTime()) / 60000);
+    }
+    function utcLabel(tz, date) {
+        var off = offsetMin(tz, date), abs = Math.abs(off);
+        return 'UTC' + (off < 0 ? '\u2212' : '+') + Math.floor(abs / 60) + (abs % 60 ? ':' + pad(abs % 60) : '');
+    }
+    function cityOf(tz) { return tz.split('/').pop().replace(/_/g, ' '); }
+    function differs(date) { return offsetMin(visitorTz, date) !== offsetMin(HOME_TZ, date); }
+    // Banner above the time slots: which zone the times are in, and how it compares to Copenhagen
+    function zoneNote(date) {
+        var home = utcLabel(HOME_TZ, date);
+        if (!detectedTz) return '<strong>All times are ' + home + '.</strong> We could not detect your time zone, so please convert before you book.';
+        if (!differs(date)) return '<strong>All times are ' + home + '.</strong> Your device is on the same time.';
+        var diff = offsetMin(visitorTz, date) - offsetMin(HOME_TZ, date), abs = Math.abs(diff);
+        var gap = (Math.floor(abs / 60) ? Math.floor(abs / 60) + ' h' : '') + (abs % 60 ? ' ' + abs % 60 + ' min' : '');
+        return '<strong>Large times are your time: ' + cityOf(visitorTz) + ' (' + utcLabel(visitorTz, date) + ').</strong> ' +
+            'Small times are ' + home + '. You are ' + gap.trim() + (diff < 0 ? ' behind ' : ' ahead of ') + home + '.';
     }
 
     // Next working days in Copenhagen, starting tomorrow
@@ -93,6 +116,7 @@
     function renderTimes() {
         timesEl.innerHTML = '';
         if (!state.day) return;
+        tzEl.innerHTML = zoneNote(slotDate(state.day, SLOTS[0]));
         SLOTS.forEach(function (slot) {
             var when = slotDate(state.day, slot);
             var b = document.createElement('button');
@@ -100,7 +124,17 @@
             b.className = 'bk-time';
             b.setAttribute('role', 'radio');
             b.setAttribute('aria-checked', state.time === slot ? 'true' : 'false');
-            b.textContent = fmt(when, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+            var local = clock(when), cph = clock(when, HOME_TZ), zone = utcLabel(HOME_TZ, when);
+            if (differs(when)) {
+                // Far-off zones can land on another date than the day picked above
+                var shifted = partsIn(visitorTz, when).day !== state.day.d;
+                var localDay = shifted ? fmt(when, { weekday: 'short' }) + ' ' : '';
+                b.innerHTML = '<span class="t">' + localDay + local + '</span><span class="z">your time</span><span class="z">' + cph + ' ' + zone + '</span>';
+                b.setAttribute('aria-label', localDay + local + ' your time, ' + cph + ' ' + zone);
+            } else {
+                b.innerHTML = '<span class="t">' + cph + '</span><span class="z">' + zone + '</span>';
+                b.setAttribute('aria-label', cph + ' ' + zone);
+            }
             b.addEventListener('click', function () {
                 state.time = slot;
                 renderTimes();
@@ -113,16 +147,20 @@
         });
     }
 
-    function whenText(start) {
+    function whenText(start, tz) {
         var end = new Date(start.getTime() + CALL_MINUTES * 60000);
-        return fmt(start, { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' +
-            fmt(start, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + '\u2013' +
-            fmt(end, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+        return fmt(start, { weekday: 'long', day: 'numeric', month: 'long' }, tz) + ', ' + clock(start, tz) + '\u2013' + clock(end, tz);
+    }
+    // One line per zone, so nobody has to guess which one a time is in
+    function whenLines(start) {
+        var home = utcLabel(HOME_TZ, start) + ': ' + whenText(start, HOME_TZ);
+        if (!detectedTz || !differs(start)) return [home];
+        return ['Your time, ' + cityOf(visitorTz) + ' (' + utcLabel(visitorTz, start) + '): ' + whenText(start), home];
     }
 
     function renderSummary() {
         if (state.day && state.time) {
-            summaryEl.innerHTML = 'Your call: <strong>' + whenText(slotDate(state.day, state.time)) + '</strong>';
+            summaryEl.innerHTML = 'Your call:' + whenLines(slotDate(state.day, state.time)).map(function (l) { return '<strong>' + l + '</strong>'; }).join('');
             summaryEl.hidden = false;
         } else {
             summaryEl.hidden = true;
@@ -153,7 +191,7 @@
     function icsStamp(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
     function icsEscape(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
     function buildIcs(start, end, name) {
-        var desc = '30-minute call with Philip Valentin, founder of OmniaOps. Philip sends the video link by email before the call.\n\nNeed to move it? phlv@omniaops.com or +45 22 40 52 92.';
+        var desc = '30-minute call with Philip Valentin, founder of OmniaOps. Philip sends the video link by email before the call.\n\n' + whenLines(start).join('\n') + '\n\nNeed to move it? phlv@omniaops.com or +45 22 40 52 92.';
         return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//OmniaOps//Call booking//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
             'UID:' + icsStamp(start) + '-' + Math.random().toString(36).slice(2, 10) + '@omniaops.com',
             'DTSTAMP:' + icsStamp(new Date()), 'DTSTART:' + icsStamp(start), 'DTEND:' + icsStamp(end),
@@ -166,9 +204,10 @@
 
     function showDone(start, end, name, email) {
         var title = 'OmniaOps planning review with Philip Valentin';
-        var details = '30-minute call with Philip Valentin, founder of OmniaOps. Philip sends the video link by email before the call.';
-        doneEl.querySelector('#bk-done-when').textContent = whenText(start);
-        doneEl.querySelector('#bk-done-tz').textContent = 'Your time (' + visitorTz.replace(/_/g, ' ') + ')';
+        var details = '30-minute call with Philip Valentin, founder of OmniaOps. Philip sends the video link by email before the call.\n\n' + whenLines(start).join('\n');
+        var lines = whenLines(start);
+        doneEl.querySelector('#bk-done-when').textContent = lines[0];
+        doneEl.querySelector('#bk-done-tz').textContent = lines[1] || '';
         doneEl.querySelector('#bk-done-email').textContent = email;
         var blob = new Blob([buildIcs(start, end, name)], { type: 'text/calendar;charset=utf-8' });
         var ics = doneEl.querySelector('#bk-ics');
@@ -205,7 +244,7 @@
         var end = new Date(start.getTime() + CALL_MINUTES * 60000);
         var params = new URLSearchParams(window.location.search);
         var utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(function (k) { return params.get(k) || ''; });
-        var cphWhen = key(state.day) + ' ' + state.time + ' Copenhagen time';
+        var cphWhen = key(state.day) + ' ' + state.time + ' ' + utcLabel(HOME_TZ, slotDate(state.day, state.time));
 
         var payload = {
             access_key: form.querySelector('[name="access_key"]').value,
@@ -217,7 +256,7 @@
                 '',
                 'When:     ' + cphWhen + ' (' + CALL_MINUTES + ' min)',
                 'UTC:      ' + start.toISOString(),
-                'Visitor:  ' + whenText(start) + ' in ' + visitorTz,
+                'Visitor:  ' + (detectedTz ? whenText(start) + ' in ' + visitorTz + ' (' + utcLabel(visitorTz, start) + ')' : 'time zone not detected'),
                 '',
                 'Name:     ' + name,
                 'Email:    ' + email,
@@ -259,13 +298,6 @@
     });
 
     if (moreEl) moreEl.addEventListener('click', function () { state.page = Math.min(state.page + 1, MAX_PAGES); renderDays(); });
-
-    var sameTz = false;
-    try {
-        var a = partsIn(visitorTz, new Date()), b = partsIn(HOME_TZ, new Date());
-        sameTz = a.hour === b.hour && a.day === b.day;
-    } catch (e) {}
-    tzEl.textContent = sameTz ? 'Copenhagen time' : 'Shown in your time (' + visitorTz.replace(/_/g, ' ') + ')';
 
     // Start with the first working day selected so times are visible immediately
     state.day = workingDays(1)[0];

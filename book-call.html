@@ -69,7 +69,8 @@
         .bk-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid rgba(255,255,255,0.16); border-radius: 4px; background: rgba(255,255,255,0.05); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.8); white-space: nowrap; }
         .bk-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: white; }
         .bk-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
-        .bk-label small { font-size: 0.75rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,0.45); }
+        .bk-tz { margin: 0 0 12px; padding: 12px 16px; border: 1px solid rgba(251,191,36,0.45); border-radius: 12px; background: rgba(251,191,36,0.1); font-size: 0.875rem; line-height: 1.55; color: rgba(255,255,255,0.8); }
+        .bk-tz strong { display: block; color: white; }
         .bk-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 8px; }
         .bk-day, .bk-time { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: white; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
         .bk-day { padding: 10px 4px 9px; text-align: center; line-height: 1.2; }
@@ -82,7 +83,9 @@
         .bk-more { margin: 4px 0 26px; padding: 6px 0; border: 0; background: none; font-family: inherit; font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.6); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
         .bk-more:hover { color: white; }
         .bk-times { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 30px; }
-        .bk-time { padding: 12px 4px; font-size: 0.95rem; font-weight: 700; font-feature-settings: 'tnum'; text-align: center; }
+        .bk-time { padding: 12px 4px; font-size: 0.95rem; font-weight: 700; font-feature-settings: 'tnum'; text-align: center; line-height: 1.25; }
+        .bk-time .t { display: block; }
+        .bk-time .z { display: block; font-size: 0.7rem; font-weight: 500; opacity: 0.65; }
         .bk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
         .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
         .field label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
@@ -95,7 +98,7 @@
         .field.has-error input { border-color: rgba(248,113,113,0.7); }
         .field.has-error .field-error { display: block; }
         .bk-summary { margin: 4px 0 16px; padding: 12px 16px; border-radius: 12px; background: rgba(255,255,255,0.06); font-size: 0.925rem; color: rgba(255,255,255,0.75); }
-        .bk-summary strong { color: white; }
+        .bk-summary strong { display: block; color: white; }
         .bk-submit { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 17px 24px; border: 0; border-radius: 12px; background: white; color: #0a0e1a; font-family: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; transition: all 0.2s ease; }
         .bk-submit:hover { background: #f3f4f6; transform: translateY(-2px); }
         .bk-submit[disabled] { opacity: 0.6; transform: none; cursor: default; }
@@ -234,7 +237,8 @@
                         <div class="bk-days" id="bk-days" role="radiogroup" aria-label="Day"></div>
                         <button type="button" class="bk-more" id="bk-more">Show later dates</button>
 
-                        <div class="bk-label"><span>2. Pick a time</span><small id="bk-tz"></small></div>
+                        <div class="bk-label"><span>2. Pick a time</span></div>
+                        <div class="bk-tz" id="bk-tz" aria-live="polite">All times are UTC+1.</div>
                         <div class="bk-times" id="bk-times" role="radiogroup" aria-label="Time"></div>
 
                         <div class="bk-label"><span>3. Your details</span></div>
@@ -343,6 +347,6 @@
     </footer>
 
     <script src="script.js?v=20261109" defer></script>
-    <script src="booking.js?v=20261112" defer></script>
+    <script src="booking.js?v=20261220" defer></script>
 </body>
 </html>
