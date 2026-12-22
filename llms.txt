@@ -4,7 +4,7 @@
 
 Key facts:
 - Customers get an Excel import running and full access with their own data in under two weeks; full ERP integration takes 4-6 weeks depending on modules and data maturity.
-- Live ERP integrations: SAP Business One and Microsoft Business Central. Any ERP with an API can be connected in 4-6 weeks.
+- Live ERP integrations: SAP Business One and Microsoft Business Central. Any other modern ERP (NetSuite, Dynamics 365 Supply Chain Management, SAP S/4HANA, Epicor Kinetic, Infor CloudSuite Industrial, Sage X3, Odoo, Acumatica and others) is connected by OmniaOps during implementation, typically in 4-6 weeks.
 - Typical annual subscription: USD 40,000-120,000 depending on sites, SKUs, users and modules.
 - Founder: Philip L. Valentin, 8+ years leading supply chain and operations teams at Novo Nordisk, Ambu and WSA.
 
@@ -14,6 +14,19 @@ Key facts:
 - [Demand planning software](https://omniaops.com/demand-planning-software.html): statistical forecasting and collaborative demand planning
 - [About](https://omniaops.com/about.html): team, background and why OmniaOps exists
 - [Book a call](https://omniaops.com/book-call.html): talk to the founder
+
+## ERP integrations
+- [ERP integrations overview](https://omniaops.com/erp-integrations.html): which ERPs OmniaOps connects to and how
+- [Business Central](https://omniaops.com/business-central-demand-planning.html): demand planning and S&OP on Business Central
+- [SAP Business One](https://omniaops.com/sap-business-one-demand-planning.html): demand planning and S&OP on SAP Business One
+- [NetSuite](https://omniaops.com/netsuite-demand-planning.html): demand planning and S&OP on NetSuite
+- [Dynamics 365 Supply Chain Management](https://omniaops.com/dynamics-365-supply-chain-demand-planning.html): demand planning and S&OP on Dynamics 365 Supply Chain Management
+- [SAP S/4HANA](https://omniaops.com/sap-s4hana-demand-planning.html): demand planning and S&OP on SAP S/4HANA
+- [Epicor Kinetic](https://omniaops.com/epicor-kinetic-demand-planning.html): demand planning and S&OP on Epicor Kinetic
+- [Infor CloudSuite Industrial (SyteLine)](https://omniaops.com/infor-cloudsuite-industrial-demand-planning.html): demand planning and S&OP on Infor CloudSuite Industrial (SyteLine)
+- [Sage X3](https://omniaops.com/sage-x3-demand-planning.html): demand planning and S&OP on Sage X3
+- [Odoo](https://omniaops.com/odoo-demand-planning.html): demand planning and S&OP on Odoo
+- [Acumatica](https://omniaops.com/acumatica-demand-planning.html): demand planning and S&OP on Acumatica
 
 ## Guides
 - [Kinaxis vs o9 vs Anaplan vs Quiver vs OmniaOps](https://omniaops.com/blog/demand-forecasting-comparison.html)
