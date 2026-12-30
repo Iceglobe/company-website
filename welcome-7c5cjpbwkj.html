@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3WJZ5450Y0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-3WJZ5450Y0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="expires-on" content="2027-01-29">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <title>An introduction before we meet | OmniaOps</title>
+    <meta name="description" content="A ten-minute introduction to OmniaOps before our call.">
+    <meta property="og:title" content="An introduction before we meet">
+    <meta property="og:description" content="A ten-minute introduction to OmniaOps before our call.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OmniaOps">
+    <meta property="og:image" content="https://omniaops.com/assets/welcome-poster.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=20261112">
+    <style>
+        .welcome-page {
+            min-height: 100vh;
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)), url('assets/circuit_bg.webp');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 132px 0 88px;
+        }
+        /* As wide as fits, but the whole player stays on one laptop screen */
+        .w-wrap { width: 100%; max-width: min(1180px, calc((100vh - 403px) * 16 / 9)); min-width: min(100%, 760px); margin: 0 auto; }
+        .w-wrap h1 { font-size: clamp(1.75rem, 2.9vw, 2.5rem); line-height: 1.2; color: white; margin-bottom: 14px; }
+        /* The text may run wider than the player */
+        .w-wrap h1, .w-lede { width: 920px; text-wrap: wrap; max-width: max(100%, calc(50vw + 50% - 32px)); }
+        .w-lede { font-size: 1.125rem; line-height: 1.6; color: rgba(255,255,255,0.72); margin-bottom: 28px; }
+
+        .w-player {
+            display: flex; flex-direction: column; overflow: hidden;
+            background: #05080c;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 4px 0 rgba(0,0,0,0.3), 0 15px 35px rgba(0,0,0,0.4);
+        }
+        .w-screen { position: relative; aspect-ratio: 16 / 9; background: #000; cursor: pointer; }
+        .w-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+        .w-player.needs-tap .w-screen iframe { pointer-events: auto; }
+        .w-cover { position: absolute; inset: 0; width: 100%; padding: 0 6%; border: 0; background: #05080c url('assets/welcome-poster.jpg') center / cover; color: white; font-family: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 22px; }
+        .w-cover[hidden], .w-msg[hidden] { display: none; }
+        .w-play { flex: none; width: 84px; height: 84px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease; }
+        .w-cover:hover .w-play { transform: scale(1.05); }
+        .w-play svg { width: 32px; height: 32px; margin-left: 5px; fill: #0a0e1a; }
+        .w-cover strong { display: block; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+        .w-cover small { display: block; font-size: 1rem; color: rgba(255,255,255,0.7); }
+        .w-msg { position: absolute; inset: 0; background: #05080c; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; color: rgba(255,255,255,0.8); cursor: default; }
+        .w-msg a { color: white; }
+
+        .w-bar { display: flex; align-items: center; gap: 10px; padding: 8px 14px; }
+        .w-bar button { width: 44px; height: 44px; flex: none; border: 0; border-radius: 10px; background: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .w-bar button:hover { background: rgba(255,255,255,0.1); }
+        .w-bar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .w-bar .solid { fill: currentColor; stroke: none; }
+        .w-player .i-pause, .w-player.playing .i-play, .w-player .i-muted, .w-player.muted .i-sound { display: none; }
+        .w-player.playing .i-pause, .w-player.muted .i-muted { display: block; }
+        .w-time { flex: none; font-size: 0.875rem; font-feature-settings: 'tnum'; color: rgba(255,255,255,0.7); white-space: nowrap; }
+        .w-seek { --p: 0%; flex: 1; min-width: 0; height: 32px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+        .w-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, white var(--p), rgba(255,255,255,0.22) var(--p)); }
+        .w-seek::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, white var(--p), rgba(255,255,255,0.22) var(--p)); }
+        .w-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: white; }
+        .w-seek::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: white; }
+        .w-player :focus-visible { outline: 2px solid white; outline-offset: -3px; }
+
+        /* Full screen: real one where the browser allows it, otherwise fill the window (iPhone) */
+        .w-player:fullscreen, .w-player.fill { border: 0; border-radius: 0; }
+        .w-player.fill { position: fixed; inset: 0; z-index: 2000; }
+        .w-player:fullscreen .w-screen, .w-player.fill .w-screen { flex: 1; min-height: 0; aspect-ratio: auto; }
+
+        .w-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 32px; }
+        .w-host { display: flex; align-items: center; gap: 14px; }
+        .w-host img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; filter: grayscale(1); flex: none; }
+        .w-host strong { display: block; font-size: 1rem; font-weight: 700; }
+        .w-host span { display: block; font-size: 0.875rem; color: rgba(255,255,255,0.6); }
+        .w-links { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+        .w-links a { color: white; font-weight: 600; text-decoration: none; padding: 10px 0; }
+        .w-links a:hover { text-decoration: underline; }
+        .w-credit { margin-top: 28px; font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+        .w-credit a { color: inherit; }
+        @media (max-width: 700px) {
+            .welcome-page { padding: 104px 0 64px; }
+            .w-lede { font-size: 1.05rem; }
+            .w-player { border-radius: 14px; }
+            .w-play { width: 56px; height: 56px; }
+            .w-play svg { width: 22px; height: 22px; margin-left: 3px; }
+            .w-cover { gap: 14px; background-image: linear-gradient(rgba(5,8,12,0.72), rgba(5,8,12,0.72)), url('assets/welcome-poster.jpg'); }
+            .w-cover strong { font-size: 1rem; }
+            .w-cover small { font-size: 0.875rem; }
+            .w-bar { gap: 2px; padding: 4px 6px; }
+            .w-time { font-size: 0.75rem; }
+            .w-seek { margin: 0 6px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="container">
+            <nav class="nav-content" aria-label="Main">
+                <a href="index.html" class="logo logo-white" aria-label="OmniaOps home">
+                    <span style="font-weight:900;letter-spacing:-0.025em;line-height:1"><span style="color:white">Omnia</span><span style="color:rgba(255,255,255,0.3)">Ops</span></span>
+                </a>
+                <ul class="nav-links" id="primary-nav">
+                    <li><a href="index.html" style="color: white;">Home</a></li>
+                    <li><a href="index.html#platform" style="color: white;">The Platform</a></li>
+                    <li><a href="index.html#process" style="color: white;">Implementation</a></li>
+                    <li><a href="index.html#cro-tools" style="color: white;">Tools</a></li>
+                    <li><a href="training.html" style="color: white;">Training</a></li>
+                    <li><a href="blog/" style="color: white;">Blog</a></li>
+                    <li><a href="about.html" style="color: white;">About Us</a></li>
+                </ul>
+                <div class="nav-right">
+                    <a href="book-call.html" class="nav-cta">Book a call</a>
+                </div>
+                <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="welcome-page">
+        <div class="container">
+            <div class="w-wrap">
+                <h1 id="w-h1" data-n="UmFuaml0aCBLb25kYXRo">An introduction before we meet</h1>
+                <p class="w-lede" id="w-lede">I put this together for you ahead of our call: the problems we built OmniaOps to solve, and how the platform works step by step. That leaves more of our time for your specific case.</p>
+                <script>
+                (function () {
+                    const h = document.getElementById('w-h1');
+                    const last = document.querySelector('meta[name="expires-on"]').content;
+                    window.wExpired = Date.now() >= Date.parse(last + 'T00:00:00Z') + 864e5;
+                    if (window.wExpired) {
+                        h.textContent = 'This introduction is no longer available';
+                        document.getElementById('w-lede').textContent = 'The page was only open for a limited time. Write to me if you would like an up-to-date version.';
+                    } else {
+                        const n = new TextDecoder().decode(Uint8Array.from(atob(h.dataset.n), c => c.charCodeAt(0)));
+                        h.textContent = 'Hi ' + n + ', here\u2019s a brief introduction ' + (innerWidth > 700 ? 'to\u00a0the\u00a0platform' : 'to the platform') + ' before we meet';
+                    }
+                })();
+                </script>
+
+                <div class="w-player" id="w-player" role="group" aria-label="Video player">
+                    <div class="w-screen" id="w-screen">
+                        <iframe id="w-yt" title="OmniaOps introduction" tabindex="-1" data-id="zS01-2hz_G4"
+                            sandbox="allow-scripts allow-same-origin allow-presentation"
+                            allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <button type="button" class="w-cover" id="w-cover">
+                            <span class="w-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg></span>
+                            <span><strong id="w-cover-t">Watch the introduction</strong><small>10 minutes</small></span>
+                        </button>
+                        <div class="w-msg" id="w-msg" role="alert" hidden><p>The video can&rsquo;t be played right now.<br>Write to <a href="mailto:phlv@omniaops.com">phlv@omniaops.com</a> and I&rsquo;ll send it to you directly.</p></div>
+                    </div>
+                    <div class="w-bar">
+                        <button type="button" id="w-toggle" aria-label="Play"><svg class="solid i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg><svg class="solid i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+                        <input type="range" class="w-seek" id="w-seek" min="0" max="614" step="1" value="0" aria-label="Position in the video">
+                        <span class="w-time" id="w-time">0:00 / 10:14</span>
+                        <button type="button" id="w-mute" aria-label="Mute"><svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg></button>
+                        <button type="button" id="w-full" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>
+                    </div>
+                </div>
+
+                <div class="w-foot">
+                    <div class="w-host"><img src="assets/team/philip.jpeg" alt="Philip L. Valentin" width="52" height="52"><div><strong>Philip Valentin</strong><span>Founder, OmniaOps</span></div></div>
+                    <div class="w-links"><a href="mailto:phlv@omniaops.com">phlv@omniaops.com</a><a href="tel:+4522405292">+45 22 40 52 92</a></div>
+                </div>
+                <p class="w-credit">Music: &ldquo;Inspired&rdquo; by Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="midnight-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo" style="margin-bottom: 24px; color: white;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 2px; vertical-align: middle;" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="1.5" stroke="white" stroke-width="2.5"/>
+                            <path d="M3 21L21 3" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                        <span style="font-weight:900;letter-spacing:-0.025em;line-height:1"><span>Omnia</span><span style="color:rgba(255,255,255,0.3)">Ops</span></span>
+                    </a>
+                    <h2 class="footer-what-h">What is OmniaOps?</h2>
+                    <p class="footer-what">OmniaOps is a supply chain planning platform for mid-market manufacturers. Demand, supply, inventory and capacity planning live in one connected plan. You work with your own data in under two weeks, and full ERP integration follows in 4-6 weeks.</p>
+                    <p style="max-width: 420px; margin-top: 16px;">OmniaOps ApS &middot; CVR 46516834<br>Greater Copenhagen</p>
+                </div>
+                <div class="footer-cols">
+                    <div>
+                        <h4 class="footer-h">Company</h4>
+                        <ul class="footer-list">
+                            <li><a href="about.html">About us</a></li>
+                            <li><a href="training.html">Training</a></li>
+                            <li><a href="blog/">Blog</a></li>
+                            <li><a href="book-call.html">Book a call</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="footer-h">Platform</h4>
+                        <ul class="footer-list">
+                            <li><a href="sop-software.html">S&amp;OP software</a></li>
+                            <li><a href="demand-planning-software.html">Demand planning</a></li>
+                            <li><a href="erp-integrations.html">ERP integrations</a></li>
+                            <li><a href="index.html#platform">All modules</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="footer-h">Free tools</h4>
+                        <ul class="footer-list">
+                            <li><a href="tools/sop-maturity.html">S&amp;OP maturity</a></li>
+                            <li><a href="tools/stockout-calculator.html">Stockout calculator</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="footer-h">Contact</h4>
+                        <ul class="footer-list">
+                            <li><a href="mailto:phlv@omniaops.com">phlv@omniaops.com</a></li>
+                            <li><a href="https://www.linkedin.com/company/omniaops/" target="_blank" rel="noopener">LinkedIn</a></li>
+                            <li><a href="privacy.html">Privacy policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 OmniaOps ApS. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="nav.js?v=20261112" defer></script>
+    <script>
+    (function () {
+        const $ = id => document.getElementById(id);
+        if (window.wExpired) { $('w-player').remove(); document.querySelector('.w-credit').remove(); return; }
+        const box = $('w-player'), frame = $('w-yt'), cover = $('w-cover'), seek = $('w-seek'), time = $('w-time');
+        let player, ready = false, wantPlay = false, dragging = false, counted = false, broken = false, tapTimer, loadTimer;
+        const PLAYING = 1, PAUSED = 2, BUFFERING = 3, ENDED = 0;
+
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + frame.dataset.id +
+            '?enablejsapi=1&controls=0&disablekb=1&fs=0&rel=0&playsinline=1&iv_load_policy=3&origin=' + encodeURIComponent(location.origin);
+
+        const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+        const draw = t => {
+            const d = +seek.max || 1;
+            seek.style.setProperty('--p', (t / d * 100) + '%');
+            seek.setAttribute('aria-valuetext', clock(t) + ' of ' + clock(d));
+            time.textContent = clock(t) + ' / ' + clock(d);
+        };
+        const fail = () => { clearTimeout(tapTimer); clearTimeout(loadTimer); $('w-msg').hidden = false; cover.hidden = true; };
+
+        window.onYouTubeIframeAPIReady = () => {
+            player = new YT.Player(frame, { events: {
+                onReady: () => { ready = true; clearTimeout(loadTimer); if (wantPlay) start(); },
+                onStateChange: e => onState(e.data),
+                onError: () => { broken = true; if (wantPlay) fail(); }
+            }});
+        };
+        const api = document.createElement('script');
+        api.src = 'https://www.youtube.com/iframe_api';
+        api.onerror = () => { broken = true; if (wantPlay) fail(); };
+        document.head.appendChild(api);
+
+        function start() {
+            wantPlay = true;
+            if (broken) return fail();
+            if (!ready) { clearTimeout(loadTimer); loadTimer = setTimeout(fail, 12000); return; }
+            cover.hidden = true;
+            player.playVideo();
+            // Some phones only start a video when the player itself is tapped: allow that one tap
+            clearTimeout(tapTimer);
+            tapTimer = setTimeout(() => { if (![PLAYING, BUFFERING].includes(player.getPlayerState())) box.classList.add('needs-tap'); }, 2500);
+        }
+        function toggle() {
+            if (!$('w-msg').hidden) return;
+            if (ready && player.getPlayerState() === PLAYING) player.pauseVideo(); else start();
+        }
+        function onState(s) {
+            box.classList.toggle('playing', s === PLAYING || s === BUFFERING);
+            $('w-toggle').setAttribute('aria-label', s === PLAYING ? 'Pause' : 'Play');
+            if (s === PLAYING) {
+                clearTimeout(tapTimer);
+                box.classList.remove('needs-tap');
+                cover.hidden = true;
+                const d = Math.floor(player.getDuration());
+                if (d) seek.max = d;
+                if (!counted) { counted = true; gtag('event', 'welcome_video_play'); }
+            }
+            if (s === ENDED) finish();
+        }
+        // Own end screen, so no suggested videos are shown
+        function finish() {
+            $('w-cover-t').textContent = 'Watch again';
+            cover.hidden = false;
+            player.pauseVideo();
+            player.seekTo(0, true);
+            box.classList.remove('playing');
+            seek.value = 0; draw(0);
+            gtag('event', 'welcome_video_complete');
+        }
+        setInterval(() => {
+            if (!ready || dragging || !cover.hidden || player.getPlayerState() !== PLAYING) return;
+            const t = player.getCurrentTime(), d = player.getDuration();
+            if (d && t > d - 0.6) return finish();
+            seek.value = t; draw(t);
+        }, 250);
+
+        $('w-screen').addEventListener('click', e => { if (!e.target.closest('a')) toggle(); });
+        $('w-toggle').addEventListener('click', toggle);
+        seek.addEventListener('input', () => { dragging = true; draw(+seek.value); });
+        seek.addEventListener('change', () => { dragging = false; if (ready) { player.seekTo(+seek.value, true); start(); } });
+        $('w-mute').addEventListener('click', () => {
+            if (!ready) return;
+            const m = box.classList.toggle('muted');
+            m ? player.mute() : player.unMute();
+            $('w-mute').setAttribute('aria-label', m ? 'Unmute' : 'Mute');
+        });
+        const fill = on => { box.classList.toggle('fill', on); document.body.style.overflow = on ? 'hidden' : ''; };
+        $('w-full').addEventListener('click', () => {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else if (box.classList.contains('fill')) fill(false);
+            else if (box.requestFullscreen) box.requestFullscreen().catch(() => fill(true));
+            else fill(true);
+        });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') fill(false); });
+    })();
+    </script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 cd "$(dirname "$0")"
 git add .
 git commit -m "Update website"
+git pull --rebase   # expired welcome pages are deleted on GitHub
 git push
 echo "Website updated."
 

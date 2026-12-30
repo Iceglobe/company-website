@@ -1,0 +1,37 @@
+# Deletes welcome-*.html pages once their "expires-on" date has passed.
+name: Remove expired welcome pages
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete expired pages
+        id: clean
+        shell: bash
+        run: |
+          today=$(date -u +%F)
+          for f in welcome-*.html; do
+            [ -e "$f" ] || continue
+            d=$(sed -nE 's/.*name="expires-on" content="([0-9]{4}-[0-9]{2}-[0-9]{2})".*/\1/p' "$f" | head -1)
+            if [ -n "$d" ] && [[ "$today" > "$d" ]]; then git rm -q -- "$f"; fi
+          done
+          if git diff --cached --quiet; then echo "Nothing has expired."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Remove expired pages"
+          git pull -q --rebase
+          git push -q
+          echo "removed=true" >> "$GITHUB_OUTPUT"
+      # A push made by a workflow does not rebuild the site by itself
+      - name: Rebuild the site
+        if: steps.clean.outputs.removed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
